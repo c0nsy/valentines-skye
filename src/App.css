@@ -1,0 +1,315 @@
+.sky {
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    #ffb7c5 0%,
+    #ff9aad 25%,
+    #ff85a1 50%,
+    #ff6b8a 75%,
+    #f8b4c4 100%
+  );
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sky.celebrate {
+  cursor: pointer;
+}
+
+/* Heart burst from click */
+.heart-burst {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #c41e50;
+  text-shadow: 0 0 8px rgba(255, 182, 193, 0.9);
+  pointer-events: none;
+  z-index: 20;
+  animation: heartErupt 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes heartErupt {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Floating bubbles (when beMyValentine) */
+.bubble {
+  position: fixed;
+  left: var(--left);
+  bottom: -60px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 182, 193, 0.5) 40%,
+    rgba(255, 105, 135, 0.25)
+  );
+  box-shadow:
+    inset -2px -2px 8px rgba(255, 255, 255, 0.6),
+    inset 2px 2px 6px rgba(0, 0, 0, 0.05),
+    0 4px 12px rgba(196, 30, 80, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+  animation: bubbleRise var(--duration) ease-in-out var(--delay) infinite;
+}
+
+.bubble-heart {
+  font-size: calc(var(--size) * 0.45);
+  color: #c41e50;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+.bubble-photo {
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 0 12px rgba(255, 255, 255, 0.4),
+    0 4px 20px rgba(196, 30, 80, 0.2);
+}
+
+.bubble-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.9;
+  }
+  20% {
+    transform: translate(calc(var(--drift) * 0.6), -20vh) scale(1.02);
+    opacity: 0.85;
+  }
+  40% {
+    transform: translate(calc(var(--drift) * -0.5), -40vh) scale(0.98);
+    opacity: 0.8;
+  }
+  60% {
+    transform: translate(calc(var(--drift) * 0.4), -60vh) scale(1);
+    opacity: 0.7;
+  }
+  80% {
+    transform: translate(calc(var(--drift) * -0.3), -80vh) scale(0.96);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(calc(var(--drift) * 0.2), -100vh) scale(0.95);
+    opacity: 0.25;
+  }
+}
+
+/* Fluffy clouds */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 100px;
+  animation: float 20s ease-in-out infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 120px;
+  height: 45px;
+  top: 15%;
+  left: 10%;
+}
+
+.cloud-1::before {
+  width: 55px;
+  height: 55px;
+  top: -25px;
+  left: 15px;
+}
+
+.cloud-1::after {
+  width: 45px;
+  height: 45px;
+  top: -18px;
+  right: 15px;
+}
+
+.cloud-2 {
+  width: 100px;
+  height: 38px;
+  top: 25%;
+  right: 15%;
+  animation-delay: -5s;
+}
+
+.cloud-2::before {
+  width: 45px;
+  height: 45px;
+  top: -22px;
+  left: 12px;
+}
+
+.cloud-2::after {
+  width: 38px;
+  height: 38px;
+  top: -15px;
+  right: 12px;
+}
+
+.cloud-3 {
+  width: 140px;
+  height: 50px;
+  bottom: 30%;
+  left: 20%;
+  animation-delay: -10s;
+}
+
+.cloud-3::before {
+  width: 60px;
+  height: 60px;
+  top: -28px;
+  left: 18px;
+}
+
+.cloud-3::after {
+  width: 50px;
+  height: 50px;
+  top: -22px;
+  right: 20px;
+}
+
+.cloud-4 {
+  width: 90px;
+  height: 35px;
+  bottom: 20%;
+  right: 25%;
+  animation-delay: -15s;
+}
+
+.cloud-4::before {
+  width: 42px;
+  height: 42px;
+  top: -20px;
+  left: 10px;
+}
+
+.cloud-4::after {
+  width: 35px;
+  height: 35px;
+  top: -14px;
+  right: 10px;
+}
+
+.cloud-5 {
+  width: 110px;
+  height: 42px;
+  top: 45%;
+  left: 5%;
+  animation-delay: -7s;
+}
+
+.cloud-5::before {
+  width: 50px;
+  height: 50px;
+  top: -24px;
+  left: 14px;
+}
+
+.cloud-5::after {
+  width: 42px;
+  height: 42px;
+  top: -18px;
+  right: 14px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(15px, -10px);
+  }
+  50% {
+    transform: translate(-10px, 5px);
+  }
+  75% {
+    transform: translate(5px, 10px);
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2.5rem 3rem;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  box-shadow:
+    0 8px 32px rgba(255, 105, 135, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.question {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 600;
+  color: #8b2942;
+  margin: 0 0 1.5rem;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.02em;
+}
+
+.valentine-btn {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.85rem 2.25rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(145deg, #e84a6f, #c41e50);
+  color: white;
+  cursor: pointer;
+  box-shadow:
+    0 4px 20px rgba(196, 30, 80, 0.4),
+    0 2px 0 rgba(0, 0, 0, 0.1) inset;
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.valentine-btn:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 6px 28px rgba(196, 30, 80, 0.5),
+    0 2px 0 rgba(0, 0, 0, 0.1) inset;
+}
+
+.valentine-btn:active {
+  transform: scale(0.98);
+}
